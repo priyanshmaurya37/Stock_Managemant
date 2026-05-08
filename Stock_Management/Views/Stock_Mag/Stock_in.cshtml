@@ -1,0 +1,282 @@
+@model Stock_Management.Models.Add_Stock_Gropu
+@{
+    Layout = "_VendorLayout";
+}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    /* body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; } */
+    .main-container { margin-top: 10px; margin-bottom: 50px; }
+    .card { border: none; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .header-banner { background: #0d6efd; color: white; padding: 15px; border-radius: 12px 12px 0 0; text-align: center; }
+    .table-scroll-box { max-height: 250px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 5px; background: white; }
+    .table thead { position: sticky; top: 0; background: #f1f3f5; z-index: 10; border-bottom: 2px solid #dee2e6; }
+    .table th { font-size: 13px; text-transform: uppercase; padding: 12px; }
+    .form-control:focus { border-color: #0d6efd; box-shadow: none; }
+    .grand-total-card { background: #212529; color: #fff; padding: 20px; border-radius: 10px; }
+    .btn-add-row { background: #6f42c1; color: white; border: none; transition: 0.3s; }
+    .btn-add-row:hover { background: #59359a; color: white; }
+</style>
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mx-3 mt-3" role="alert">
+        @TempData["success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mx-3 mt-3" role="alert">
+        @TempData["error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<form method="post" asp-action="Stock_in" id="stockForm">
+    <input type="hidden" name="InvoiceNum" value="@Model.InvoiceNum">
+    <input type="hidden" name="Vendor_ID" id="hVendorId">
+    <input type="hidden" name="Company_Name" id="hCompanyName">
+    <input type="hidden" name="Grand_Total" id="hGrandTotal" value="0">
+    <input type="hidden" name="Discount_Pct" id="hDiscountPct" value="0">
+    <input type="hidden" name="Discount_Amt" id="hDiscountAmt" value="0">
+    <input type="hidden" name="Final_Amt" id="hFinalAmt" value="0">
+
+    <div class="container main-container">
+        <div class="card">
+            <div class="header-banner">
+                <h3 class="mb-0">STOCK IN ENTRY</h3>
+            </div>
+
+            <div class="card-body p-4">
+
+                <!-- Header Section -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Invoice Number</label>
+                        <input type="text" class="form-control bg-light fw-bold text-primary" readonly value="@Model.InvoiceNum">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Date</label>
+                        <input type="text" class="form-control bg-light" readonly value="@DateTime.Now.ToString("dd-MM-yyyy")">
+                    </div>
+                    <div class="col-md-4"></div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Supplier Name</label>
+                        <select id="supplierSelect" class="form-select select2-init">
+                            <option value="">-- Search Supplier --</option>
+                            @foreach (var item in Model.Stock_Vendor)
+                            {
+                                <option value="@item.ID"
+                                        data-mobile="@item.Mobile"
+                                        data-address="@item.Address"
+                                        data-company="@item.Company_Name">
+                                    @item.Name
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Mobile</label>
+                        <input type="text" id="supMobile" class="form-control bg-light" readonly placeholder="Auto-filled">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Company Name</label>
+                        <input type="text" id="supCompany" class="form-control bg-light" readonly placeholder="Auto-filled">
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label fw-bold">Address</label>
+                        <input type="text" id="supAddress" class="form-control bg-light" readonly placeholder="Auto-filled">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Transport Name</label>
+                        <input type="text" name="Transport_Name" id="transport" class="form-control" placeholder="Enter Transport Name">
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Product Grid -->
+                <h5 class="mb-3">Product Items</h5>
+                <div class="table-scroll-box">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th width="60" class="text-center">S.N</th>
+                                <th>Item Name</th>
+                                <th width="120">HSN</th>
+                                <th width="100">Quantity</th>
+                                <th width="130">Rate (₹)</th>
+                                <th width="150">Total (₹)</th>
+                                <th width="50"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="productBody">
+                            <tr>
+                                <td class="sno text-center">1</td>
+                                <td><input type="text" name="Stock_Detail[0].Item_Name" class="form-control"></td>
+                                <td><input type="text" name="Stock_Detail[0].HSN" class="form-control"></td>
+                                <td><input type="number" name="Stock_Detail[0].Quantity" class="form-control qty" value="0" oninput="calculateRow(this)"></td>
+                                <td><input type="number" name="Stock_Detail[0].UnitRate" class="form-control rate" value="0" oninput="calculateRow(this)"></td>
+                                <td><input type="number" name="Stock_Detail[0].TotalAmount" class="form-control row-total bg-light" value="0" readonly></td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-outline-danger btn-sm border-0" onclick="removeRow(this)">✖</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-3">
+                    <button type="button" class="btn btn-add-row px-4 shadow-sm" onclick="addRow()">+ Add More Item</button>
+                </div>
+
+                <!-- Grand Total & Submit -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="grand-total-card shadow d-flex justify-content-between align-items-center p-3">
+                            <div class="d-flex align-items-center gap-4 flex-wrap">
+                                <div>
+                                    <span class="fs-6 text-white-50">Grand Total:</span><br>
+                                    <span class="fs-4 fw-bold text-warning">₹ <span id="grandTotal">0.00</span></span>
+                                </div>
+                                <div style="min-width:130px;">
+                                    <label class="text-white-50 fs-6">Discount %</label>
+                                    <input type="number" id="discountPct" class="form-control form-control-sm text-center fw-bold" value="0" min="0" max="100" oninput="applyDiscount()">
+                                </div>
+                                <div>
+                                    <span class="fs-6 text-white-50">Discount Amt:</span><br>
+                                    <span class="fs-4 fw-bold text-danger">- ₹ <span id="discountAmt">0.00</span></span>
+                                </div>
+                                <div>
+                                    <span class="fs-6 text-white-50">Final Amount:</span><br>
+                                    <span class="fs-3 fw-bold text-success">₹ <span id="finalAmt">0.00</span></span>
+                                </div>
+                            </div>
+                            <div style="min-width: 250px;">
+                                <button type="button" class="btn btn-success btn-lg w-100 shadow-lg" onclick="saveStock()">
+                                    CONFIRM & SUBMIT STOCK
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    var rowIndex = 1;
+
+    $(document).ready(function () {
+        $('.select2-init').select2({ width: '100%', placeholder: "Search Supplier..." });
+
+        $('#supplierSelect').on('select2:select', function () {
+            var selected = $(this).find('option:selected');
+            $('#supMobile').val(selected.attr('data-mobile') || "");
+            $('#supAddress').val(selected.attr('data-address') || "");
+            $('#supCompany').val(selected.attr('data-company') || "");
+            $('#hVendorId').val(selected.val());
+            $('#hCompanyName').val(selected.attr('data-company') || "");
+        });
+
+        $('#supplierSelect').on('select2:clear', function () {
+            $('#supMobile').val(""); $('#supAddress').val(""); $('#supCompany').val("");
+            $('#hVendorId').val(""); $('#hCompanyName').val("");
+        });
+    });
+
+    function calculateRow(input) {
+        var row = $(input).closest('tr');
+        var qty = parseFloat(row.find('.qty').val()) || 0;
+        var rate = parseFloat(row.find('.rate').val()) || 0;
+        row.find('.row-total').val((qty * rate).toFixed(2));
+        calculateGrandTotal();
+    }
+
+    function calculateGrandTotal() {
+        var gTotal = 0;
+        $('.row-total').each(function () { gTotal += parseFloat($(this).val()) || 0; });
+        $('#grandTotal').text(gTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 }));
+        applyDiscount();
+    }
+
+    function applyDiscount() {
+        var grandTotal = parseFloat($('#grandTotal').text().replace(/,/g, '')) || 0;
+        var pct = Math.min(Math.max(parseFloat($('#discountPct').val()) || 0, 0), 100);
+        var discAmt = (grandTotal * pct) / 100;
+        var finalAmt = grandTotal - discAmt;
+        $('#discountAmt').text(discAmt.toLocaleString('en-IN', { minimumFractionDigits: 2 }));
+        $('#finalAmt').text(finalAmt.toLocaleString('en-IN', { minimumFractionDigits: 2 }));
+        $('#hGrandTotal').val(grandTotal.toFixed(2));
+        $('#hDiscountPct').val(pct);
+        $('#hDiscountAmt').val(discAmt.toFixed(2));
+        $('#hFinalAmt').val(finalAmt.toFixed(2));
+    }
+
+    function addRow() {
+        var tr = `<tr>
+            <td class="sno text-center">${rowIndex + 1}</td>
+            <td><input type="text" name="Stock_Detail[${rowIndex}].Item_Name" class="form-control"></td>
+            <td><input type="text" name="Stock_Detail[${rowIndex}].HSN" class="form-control"></td>
+            <td><input type="number" name="Stock_Detail[${rowIndex}].Quantity" class="form-control qty" value="0" oninput="calculateRow(this)"></td>
+            <td><input type="number" name="Stock_Detail[${rowIndex}].UnitRate" class="form-control rate" value="0" oninput="calculateRow(this)"></td>
+            <td><input type="number" name="Stock_Detail[${rowIndex}].TotalAmount" class="form-control row-total bg-light" value="0" readonly></td>
+            <td class="text-center"><button type="button" class="btn btn-outline-danger btn-sm border-0" onclick="removeRow(this)">✖</button></td>
+        </tr>`;
+        // <td class="sno text-center">1</td>
+        //                         <td><input type="text" name="Stock_Detail[0].Item_Name" class="form-control"></td>
+        //                         <td><input type="text" name="Stock_Detail[0].HSN" class="form-control"></td>
+        //                         <td><input type="number" name="Stock_Detail[0].Quantity" class="form-control qty" value="0" oninput="calculateRow(this)"></td>
+        //                         <td><input type="number" name="Stock_Detail[0].UnitRate" class="form-control rate" value="0" oninput="calculateRow(this)"></td>
+        //                         <td><input type="number" name="Stock_Detail[0].TotalAmount" class="form-control row-total bg-light" value="0" readonly></td>
+        //                         <td class="text-center">
+        //                             <button type="button" class="btn btn-outline-danger btn-sm border-0" onclick="removeRow(this)">✖</button>
+        //                         </td>
+        $('#productBody').append(tr);
+        rowIndex++;
+        var container = $('.table-scroll-box');
+        container.animate({ scrollTop: container.prop("scrollHeight") }, 300);
+    }
+
+    function removeRow(btn) {
+        if ($('#productBody tr').length > 1) {
+            $(btn).closest('tr').remove();
+            reIndexRows();
+            calculateGrandTotal();
+        } else {
+            alert("At least one row is required!");
+        }
+    }
+
+    function reIndexRows() {
+        rowIndex = 0;
+        $('#productBody tr').each(function () {
+            $(this).find('.sno').text(rowIndex + 1);
+            $(this).find('input').each(function () {
+                var name = $(this).attr('name');
+                if (name) {
+                    $(this).attr('name', name.replace(/\[\d+\]/, '[' + rowIndex + ']'));
+                }
+            });
+            rowIndex++;
+        });
+    }
+
+    function saveStock() {
+        if ($('#hVendorId').val() == "") {
+            alert("Please select a supplier first!");
+            return;
+        }
+        applyDiscount();
+        $('#stockForm').submit();
+    }
+</script>
+}

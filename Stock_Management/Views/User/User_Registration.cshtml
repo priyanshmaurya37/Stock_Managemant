@@ -1,0 +1,238 @@
+﻿@model Stock_Management.Models.User_Reg
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_UserLayout";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration | Modern UI</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+   <style>
+            /* Premium Background (Deep Midnight Blue) */
+            body {
+                background: radial-gradient(circle at top right, #1e3c82, #2a5298, #000000);
+                font-family: 'Poppins', sans-serif;
+                color: #f8f9fa;
+                overflow-x: hidden;
+            }
+
+            /* Glassmorphism Card with Glow */
+            .registration-card {
+                background: #ffffff;
+                /* background: rgba(255, 255, 255, 0.05); */
+                /* backdrop-filter: blur(15px); */
+                border-radius: 25px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                width: 100%;
+                max-width: 550px;
+                padding: 40px !important;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            }
+
+            h2 {
+                color:black;
+                font-weight: 600;
+                letter-spacing: 1px;
+                background: linear-gradient(to right, #00d2ff, #3a7bd5);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            /* Stylish Inputs */
+            .form-label {
+                font-size: 0.9rem;
+                font-weight: 500;
+                color:black;
+            }
+
+            .form-control {
+                background: rgba(0, 0, 0, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                color: black !important;
+                border-radius: 10px;
+                padding: 12px;
+            }
+
+                .form-control:focus {
+                    background: rgba(0, 0, 0, 0.4);
+                    border-color: #00d2ff;
+                    box-shadow: 0 0 8px rgba(0, 210, 255, 0.5);
+                }
+
+            /* Save Button - Neon Effect */
+            .btn-primary {
+                background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+                border: none;
+                font-weight: 600;
+                box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+            }
+
+                .btn-primary:hover {
+                    background: linear-gradient(45deg, #3a7bd5, #00d2ff);
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba(0, 210, 255, 0.5);
+                }
+
+            /* Reset Button */
+            .btn-outline-secondary {
+                background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+                border: none;
+                font-weight: 600;
+                box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+            }
+
+                .btn-outline-secondary:hover {
+                    background: linear-gradient(45deg, #3a7bd5, #00d2ff);
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba(0, 210, 255, 0.5);
+                }
+
+            /* Login Link */
+            .login-btn {
+                color: #00d2ff;
+                text-decoration: none;
+                font-weight: bold;
+                transition: 0.3s;
+            }
+
+                .login-btn:hover {
+                    color: #fff;
+                    text-shadow: 0 0 10px #00d2ff;
+                }
+
+            /* Smooth Entrance */
+            @@keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .animate-fade-in {
+                animation: fadeInUp 0.8s ease-out;
+            }
+   </style>
+</head>
+<body>
+
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="registration-card p-4 shadow-lg animate-fade-in">
+            <h2 class="text-center mb-4">User Registration</h2>
+            <form method="post" asp-action="User_Registration">
+                <div class="row">
+                    <!-- User Name -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">User Name</label>
+                        <input type="text" class="form-control" asp-for="User_Name" placeholder="Enter name">
+                        <span asp-validation-for="User_Name" class="text-danger small"></span>
+                    </div>
+                    <!-- Mobile Number -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="tel" class="form-control" asp-for="User_Mobile" placeholder="Enter mobile" >
+                        <span asp-validation-for="User_Mobile" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" asp-for="Email" placeholder="name@example.com" >
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="row">
+                    <!-- Password -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" asp-for="Password" placeholder="*******" >
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <!-- Valid Date -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Valid Date</label>
+                        <input type="date" asp-for="Vaild_Date" class="form-control" required>
+                        <span asp-validation-for="Vaild_Date" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea class="form-control" asp-for="Address" rows="2" placeholder="Your address..."></textarea>
+                    <span asp-validation-for="Address" class="text-danger small"></span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-grid gap-2 d-md-flex justify-content-md-between mt-4">
+                    <button type="submit" class="btn btn-primary btn-custom px-4">Save</button>
+                    <button type="reset" class="btn btn-outline-secondary btn-custom px-4">Reset</button>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Login Redirect -->
+                <div class="text-center">
+                    <p style="color:black;">Already have an account?</p>
+                    <a class="btn btn-link login-btn" asp-action="LoginPage">Login Here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (TempData["Error"] != null)
+    {
+        <script>
+            if (!sessionStorage.getItem("errorShown")) {
+
+            Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: '@TempData["Error"]',
+            confirmButtonColor: '#d33'
+            });
+
+            sessionStorage.setItem("errorShown", "true");
+            }
+        </script>
+    }
+
+    @* @if (TempData["Success"] != null)
+    {
+        <script>
+            if (!sessionStorage.getItem("successShown")) {
+
+            Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: '@TempData["Success"]',
+            confirmButtonColor: '#3085d6'
+            });
+
+            sessionStorage.setItem("successShown", "true");
+            } *@
+        </script>
+    
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial.cshtml" />
+    }
+
+</body>
+</html>

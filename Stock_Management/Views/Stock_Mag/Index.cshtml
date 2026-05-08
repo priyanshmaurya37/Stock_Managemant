@@ -1,0 +1,163 @@
+﻿@model Stock_Management.Models.Stock_Vendor
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_VendorLayout";
+}
+
+
+    <style>
+            body {
+                background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+                font-family: Arial, sans-serif;
+            }
+
+            .form-container {
+                max-width: 900px;
+                margin: 10px auto;
+                background: #fff;
+                padding: 30px;
+                border-radius: 15px;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            }
+
+            .form-title {
+                text-align: center;
+                margin-bottom: 25px;
+                font-weight: bold;
+                color: #0d6efd;
+            }
+
+            .form-control:focus {
+                box-shadow: none;
+                border-color: #0d6efd;
+            }
+
+            .btn-custom {
+                width: 150px;
+            }
+
+            .upload-box {
+                border: 2px dashed #0d6efd;
+                padding: 15px;
+                text-align: center;
+                border-radius: 10px;
+                background: #f8fbff;
+            }
+    </style>
+
+    <div class="container">
+        <div class="form-container">
+            <h2 class="form-title">Vendor Master Form</h2>
+
+            <form method="post" asp-action="Index" enctype="multipart/form-data">
+
+                <div class="row g-3">
+
+                    <!-- Vendor Name -->
+                    <div class="col-md-6">
+                        <label class="form-label">Vendor Name</label>
+                        <input type="text" asp-for="Name" class="form-control" placeholder="Enter vendor name" required>
+                        <span class="text-danger" asp-validation-for="Name"></span>
+                    </div>
+
+                    <!-- Mobile -->
+                    <div class="col-md-6">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="tel" id="mobile" class="form-control" asp-for="Mobile" placeholder="Enter mobile number" required>
+                            <span class="text-danger" asp-validation-for="Mobile"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                            <input type="email" class="form-control" asp-for="Email" placeholder="Enter email">
+                            <span class="text-danger" asp-validation-for="Email"></span>
+                    </div>
+
+                    <!-- Company Name -->
+                    <div class="col-md-6">
+                        <label class="form-label">Company Name</label>
+                        <input type="text" class="form-control" asp-for="Company_Name" placeholder="Enter company name">
+                            <span class="text-danger" asp-validation-for="Company_Name"></span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="col-12">
+                        <label class="form-label">Address</label>
+                        <textarea class="form-control" rows="2" asp-for="Address" placeholder="Enter address"></textarea>
+                            <span class="text-danger" asp-validation-for="Address"></span>
+                    </div>
+
+                    <!-- Bank Account -->
+                    <div class="col-md-6">
+                        <label class="form-label">Bank Account Number</label>
+                                    <input type="text" id="account" class="form-control" asp-for="Account_Num" placeholder="Enter account number">
+                            <span class="text-danger" asp-validation-for="Account_Num"></span>
+                    </div>
+
+                    <!-- IFSC -->
+                    <div class="col-md-6">
+                        <label class="form-label">IFSC Code</label>
+                        <input type="text" class="form-control" asp-for="IFSC" placeholder="Enter IFSC code">
+                            <span class="text-danger" asp-validation-for="IFSC"></span>
+                    </div>
+
+                    <!-- Bank Name -->
+                    <div class="col-md-6">
+                        <label class="form-label">Bank Name</label>
+                        <input type="text" class="form-control" asp-for="Bank_Name" placeholder="Enter bank name">
+                            <span class="text-danger" asp-validation-for="Bank_Name"></span>
+                    </div>
+
+                    <!-- Document Upload -->
+                    <div class="col-md-6">
+                        <label class="form-label">Document Upload</label>
+                        <div class="upload-box">
+                            <input type="file" name="Doc_Upload" class="form-control">
+                            <small class="text-muted">Upload ID / GST / PAN etc.</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-custom">Save</button>
+                    <button type="reset" class="btn btn-secondary btn-custom">Reset</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+                            <script>
+                                // Only numbers allowed function
+                                function allowOnlyNumbers(inputField) {
+                                    inputField.addEventListener("input", function () {
+                                        this.value = this.value.replace(/[^0-9]/g, '');
+                                    });
+                                }
+
+                                // Apply on fields
+                                allowOnlyNumbers(document.getElementById("mobile"));
+                                allowOnlyNumbers(document.getElementById("account"));
+                            </script>
+
+                            @section Scripts{
+                                <partial name="_ValidationScriptsPartial.cshtml" />
+                            }
+
+                            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+                            @if (TempData["error"] != null)
+                            {
+                                <script>
+                                    Swal.fire({
+                                        icon: 'error',
+                                        title: 'Error',
+                                        text: '@TempData["error"]',
+                                        confirmButtonColor: '#d33'
+                                    });
+                                </script>
+                            }

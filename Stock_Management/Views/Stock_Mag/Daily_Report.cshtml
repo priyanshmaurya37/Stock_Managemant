@@ -1,0 +1,932 @@
+@model Stock_Management.Models.Group_Sale_Billing
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_VendorLayout";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Report</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        background: #eef2f7;
+        font-family: 'Segoe UI', sans-serif;
+        min-height: 100vh;
+    }
+
+    /* ── Top Header ── */
+    .top-header {
+        background: linear-gradient(135deg, #1e293b 0%, #1d4ed8 100%);
+        padding: 15px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    .top-header .brand {
+        color: #fff;
+        font-size: 21px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .top-header .brand i { color: #facc15; font-size: 22px; }
+    .top-header .badge-pill {
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.25);
+        color: #fff;
+        padding: 5px 16px;
+        border-radius: 20px;
+        font-size: 12.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .top-header .badge-pill i { color: #86efac; }
+
+    /* ── Page Wrap ── */
+    .page-wrap {
+        max-width: 1400px;
+        margin: 26px auto;
+        padding: 0 22px 40px;
+    }
+
+    /* ── Section Title ── */
+    .sec-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .sec-title::after { content:''; flex:1; height:1px; background:#e2e8f0; }
+
+    /* ── Cards ── */
+    .ui-card {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+        padding: 20px 24px;
+        margin-bottom: 22px;
+    }
+
+    /* ── Search Form ── */
+    .form-control, .form-select {
+        border-radius: 9px !important;
+        border: 1.5px solid #e2e8f0 !important;
+        font-size: 13.5px;
+        padding: 9px 13px;
+        background: #f8fafc;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        height: 42px;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 3px rgba(59,130,246,0.1) !important;
+        background: #fff;
+    }
+    .form-control::placeholder { color: #94a3b8; font-size: 13px; }
+
+    .btn-search {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: #fff; border: none;
+        border-radius: 9px;
+        padding: 0 22px;
+        height: 42px;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: opacity 0.2s;
+    }
+    .btn-search:hover { opacity: 0.88; }
+
+    .btn-clear {
+        background: #fff;
+        color: #64748b;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 9px;
+        padding: 0 18px;
+        height: 42px;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .btn-clear:hover { background: #f1f5f9; }
+
+    /* ── Stats Row ── */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 22px;
+    }
+    .stat-box {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px 20px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .stat-icon {
+        width: 46px; height: 46px;
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+    .stat-box .stat-val { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1; }
+    .stat-box .stat-lbl { font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    /* ── Table ── */
+    .table-outer {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+        overflow: hidden;
+    }
+    .table-toolbar {
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1.5px solid #f1f5f9;
+    }
+    .table-toolbar .t-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .table-toolbar .t-title i { color: #3b82f6; }
+    .total-count {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-radius: 20px;
+        padding: 3px 12px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .table-scroll {
+        max-height: calc(100vh - 380px);
+        min-height: 260px;
+        overflow-y: auto;
+        overflow-x: auto;
+    }
+    .table-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .table-scroll::-webkit-scrollbar-track { background: #f8fafc; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    .table-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .order-table { margin: 0; font-size: 13.5px; min-width: 1100px; }
+    .order-table thead th {
+        background: linear-gradient(135deg, #1e293b, #1d4ed8);
+        color: #fff;
+        padding: 13px 14px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        border: none;
+        white-space: nowrap;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+    }
+    .order-table tbody tr {
+        border-bottom: 1px solid #f1f5f9;
+        transition: background 0.15s;
+    }
+    .order-table tbody tr:hover { background: #f0f7ff; }
+    .order-table tbody td {
+        padding: 11px 14px;
+        vertical-align: middle;
+        color: #334155;
+        border: none;
+        white-space: nowrap;
+    }
+
+    /* SNo badge */
+    .sno-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px; height: 28px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* Customer cell */
+    .cust-name { font-weight: 600; color: #0f172a; font-size: 13.5px; }
+    .cust-phone { font-size: 12px; color: #64748b; margin-top: 2px; }
+
+    /* Amount cells */
+    .amt { font-weight: 700; color: #0f172a; }
+    .amt-green { font-weight: 700; color: #16a34a; }
+    .amt-red   { font-weight: 700; color: #dc2626; }
+    .amt-blue  { font-weight: 700; color: #1d4ed8; }
+
+    /* Order No */
+    .order-no {
+        background: #f0fdf4;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 12.5px;
+        font-weight: 700;
+    }
+
+    /* Action Buttons */
+    .btn-view {
+        background: linear-gradient(135deg, #0ea5e9, #0284c7);
+        color: #fff; border: none;
+        border-radius: 7px;
+        padding: 6px 13px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: opacity 0.2s;
+    }
+    .btn-view:hover { opacity: 0.85; }
+
+    .btn-pay {
+        background: linear-gradient(135deg, #16a34a, #15803d);
+        color: #fff; border: none;
+        border-radius: 7px;
+        padding: 6px 13px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: opacity 0.2s;
+    }
+    .btn-pay:hover { opacity: 0.85; }
+
+    /* ── Modals ── */
+    .modal-content { border: none; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
+    .modal-header {
+        padding: 18px 24px;
+        border-bottom: 1.5px solid #f1f5f9;
+        border-radius: 16px 16px 0 0;
+    }
+    .modal-header.blue-head { background: linear-gradient(135deg, #1e293b, #1d4ed8); }
+    .modal-header.green-head { background: linear-gradient(135deg, #14532d, #16a34a); }
+    .modal-header .modal-title { color: #fff; font-size: 16px; font-weight: 700; }
+    .modal-header .btn-close { filter: invert(1); }
+    .modal-body { padding: 22px 24px; }
+
+    .modal-table { font-size: 13.5px; }
+    .modal-table thead th {
+        background: #f8fafc;
+        color: #475569;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 10px 12px;
+        border-color: #e2e8f0;
+        white-space: nowrap;
+    }
+    .modal-table tbody td {
+        padding: 10px 12px;
+        vertical-align: middle;
+        border-color: #f1f5f9;
+        color: #334155;
+    }
+    .modal-table tbody tr:hover { background: #f8fafc; }
+
+    .status-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 700;
+    }
+    .status-delivered { background: #dcfce7; color: #15803d; }
+    .status-pending   { background: #fef9c3; color: #a16207; }
+    .status-cancelled { background: #fee2e2; color: #dc2626; }
+
+    .mode-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 700;
+    }
+    .mode-cash { background: #dcfce7; color: #15803d; }
+    .mode-upi  { background: #ede9fe; color: #7c3aed; }
+    .mode-card { background: #dbeafe; color: #1d4ed8; }
+    .mode-neft { background: #e0f2fe; color: #0284c7; }
+
+    /* Modal scroll */
+    .modal-table-wrap {
+        max-height: 340px;
+        overflow-y: auto;
+        overflow-x: auto;
+        border-radius: 10px;
+        border: 1.5px solid #e2e8f0;
+    }
+    .modal-table-wrap::-webkit-scrollbar { width: 5px; height: 5px; }
+    .modal-table-wrap::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+    /* Pagination */
+    .table-footer {
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1.5px solid #f1f5f9;
+        font-size: 13px;
+        color: #64748b;
+    }
+    .page-btn {
+        background: #fff;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 7px;
+        padding: 5px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+    .page-btn:hover { background: #f1f5f9; }
+    .page-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+
+
+/*    .btn-pay{
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+    border:none;
+    padding:10px 25px;
+    border-radius:10px;
+} */
+
+.modal-header{
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+}
+
+.form-control{
+    border-radius:10px;
+}
+
+.balance-box{
+    background:#eef2ff;
+    padding:10px;
+    border-left:5px solid #4f46e5;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="top-header">
+    <div class="brand">
+        <i class="fas fa-file-invoice-dollar"></i>
+        Order Report
+    </div>
+    <div class="badge-pill"><i class="fas fa-circle"></i> Live Dashboard</div>
+</div>
+
+<div class="page-wrap">
+
+    <!-- Search -->
+    <div class="sec-title"><i class="fas fa-search" style="color:#3b82f6;"></i> Search & Filter</div>
+    <div class="ui-card">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px;">Customer Name</label>
+                @* <input type="text" class="form-control" id="CustomerName" placeholder="Search by name..."> *@
+                <input type="text" class="form-control" id="CustomerName" placeholder="Search Customer Name or Mobile">
+            </div>
+            <div class="col-md-2">
+                <label style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px;">Mobile Number</label>
+                <input type="text" class="form-control" id="MobileNumber" placeholder="Mobile no.">
+            </div>
+            <div class="col-md-2">
+                <label style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px;">Bill No</label>
+                <input type="text" class="form-control" id="BillNumber" placeholder="Bill / Order no.">
+            </div>
+            <div class="col-md-2">
+                <label style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px;">From Date</label>
+               <input type="date" class="form-control" id="FromDate"> 
+                @* <input type="date" id="FromDate"> *@
+            </div>
+            <div class="col-md-2">
+                <label style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px;">To Date</label>
+               <input type="date" class="form-control" id="ToDate">
+                @* <input type="date" id="ToDate"> *@
+            </div>
+            <div class="col-md-1 d-flex gap-2">
+                <button class="btn-search w-100" onclick="searchStock()"><i class="fas fa-search"></i></button>
+                <button class="btn-clear" onclick="resetFilters()" title="Reset Filters"><i class="fas fa-sync-alt"></i></button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Table -->
+    <div class="sec-title"><i class="fas fa-table" style="color:#8b5cf6;"></i> Order List</div>
+    <div class="table-outer">
+        <div class="table-toolbar">
+            <div class="t-title">
+                <i class="fas fa-list-ul"></i> All Orders
+                <span class="total-count">2 Records</span>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn-clear"><i class="fas fa-file-excel me-1" style="color:#16a34a;"></i> Export</button>
+                <button class="btn-clear"><i class="fas fa-print me-1" style="color:#1d4ed8;"></i> Print</button>
+            </div>
+        </div>
+
+        <div class="table-scroll">
+            <table class="table order-table mb-0">
+                <thead>
+                    <tr>
+                        <th style="width:50px;">#</th>
+                        <th>Customer</th>
+                        <th>Order No</th>
+                        <th>Total Amt</th>
+                        <th>Total Tax</th>
+                        <th>Discount</th>
+                        <th>Grand Total</th>
+                        <th>Received</th>
+                        <th>Balance</th>
+                        <th>Created On</th>
+                        <th>Created By</th>
+                        <th style="width:180px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tblData">
+                    <tr>
+                        <td colspan="12" class="text-center py-5">
+                            <div class="text-muted">
+                                <i class="fas fa-search fa-3x mb-3 d-block"></i>
+                                Enter search criteria and click search to view records.
+
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span>Showing <strong>1–2</strong> of <strong>2</strong> records</span>
+            <div class="d-flex gap-1">
+                <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+ @* pay mode *@
+<!-- MODAL -->
+<div class="modal fade" id="paymentModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <input type="hidden" id="dueAmount" value="5000" />
+
+            <div class="modal-header">
+                <h5 class="modal-title">Payment Window</h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="custId">
+
+                <!-- ORDER -->
+                <label class="fw-bold">Order Number</label>
+                <input type="text" id="orderNo" class="form-control mb-3" readonly>
+
+                <!-- BALANCE -->
+                <div class="balance-box">
+                    <b>Due Balance: ₹ <span id="dueBalText">0</span></b>
+                </div>
+
+                <!-- PAYMENT INPUTS -->
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label>UPI</label>
+                        <input type="number" id="upi" class="form-control" oninput="calc()">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Card</label>
+                        <input type="number" id="card" class="form-control" oninput="calc()">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>NEFT</label>
+                        <input type="number" id="neft" class="form-control" oninput="calc()">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Cash</label>
+                        <input type="number" id="cash" class="form-control" oninput="calc()">
+                    </div>
+
+                </div>
+
+                <!-- REMAINING -->
+                <div class="mt-3">
+                    <h5>Add Price: ₹ <span id="addPrice">0</span></h5>
+                </div>
+
+                <div class="mt-3">
+                    <h5>Remaining: ₹ <span id="remain">0</span></h5>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" onclick="savePayment()">
+                    Save Payment
+                </button>
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@* Pyment show *@
+<div class="modal fade" id="paymentHistoryModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px; overflow:hidden;">
+
+      <!-- HEADER -->
+      <div class="modal-header" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9); color:#fff;">
+        <div>
+            <h5 class="modal-title mb-0">Payment History</h5>
+            <small id="orderLabel" style="opacity:0.85;"></small>
+        </div>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body" style="background:#f8fafc;">
+
+
+        <!-- TABLE -->
+        <div style="background:#fff; border-radius:12px; overflow:hidden; border:1px solid #e2e8f0;">
+
+          <table class="table mb-0">
+            <thead style="background:#1e293b; color:#fff;">
+                <tr>
+                    <th>#</th>
+                    <th>Mode</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="paymentTable">
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">
+                        Loading...
+                    </td>
+                </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer" style="background:#fff;">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
+<script>
+$(document).ready(function () {
+    searchStock();
+});
+
+function searchStock() {
+
+    let fromDate = $("#FromDate").val();
+    let toDate = $("#ToDate").val();
+
+    //  Agar date empty hai → current date set karo
+    if (!fromDate && !toDate) {
+        let today = new Date().toISOString().split('T')[0];
+        fromDate = today;
+        toDate = today;
+    }
+
+    $.ajax({
+        url: '/Stock_Mag/SearchOrders',
+        type: 'POST',
+
+        data: {
+            CustomerName: $("#CustomerName").val(),
+            MobileNumber: $("#MobileNumber").val(),
+            BillNumber: $("#BillNumber").val(),
+            FromDate: fromDate,
+            ToDate: toDate
+        },
+
+        beforeSend: function () {
+            $("#tblData").html("<tr><td colspan='12'>Loading...</td></tr>");
+        },
+
+        success: function (res) {
+
+            var html = "";
+
+            if (!res || res.length === 0) {
+                html = "<tr><td colspan='12'>No Record Found</td></tr>";
+            } else {
+
+                $.each(res, function (i, item) {
+
+                    var date = item.createdOn
+                        ? new Date(item.createdOn).toLocaleDateString('en-IN')
+                        : "";
+
+                    html += "<tr>" +
+                        "<td>" + (i + 1) + "</td>" +
+                        "<td>" +
+                            "<div>" + (item.customerName || 'N/A') + "</div>" +
+                            (item.mobileNumber || '-') +
+                        "</td>" +
+                        "<td>" + (item.orderNumber || '-') + "</td>" +
+                        "<td>" + (item.itemTotal || 0) + "</td>" +
+                        "<td>" + (item.tax || 0) + "</td>" +
+                        "<td>" + (item.discount || 0) + "</td>" +
+                        "<td>" + (item.grandTotal || 0) + "</td>" +
+                        "<td>" + (item.received || 0) + "</td>" +
+                        "<td>" + (item.balance || 0) + "</td>" +
+                        "<td>" + date + "</td>" +
+                        "<td>" + (item.createdBy || '-') + "</td>" +
+                        "<td>" +
+                            "<div class='d-flex gap-1'>" +
+                                "<button class='btn-view' onclick='showPaymentHistory(" + item.id + ", \"" + item.orderNumber + "\")'>Payments</button>" +
+                                "<a class='btn btn-sm btn-dark text-white fw-600' " +"style='font-size:12px; padding: 6px 10px;' " +"href='/Stock_Mag/BillPrint?id=" + item.id + "&OrdNumber=" + item.orderNumber + "' " +
+                                    "target='_blank' title='Print Bill'>" +"<i class='fas fa-print'></i></a>"+
+                                // "<button class='btn-pay' onclick='showPaymentHistory(" + item.id + ", \"" + item.orderNumber + "\")'>Pay</button>" +
+                                "<button class='btn-pay' onclick='showPayment(" + item.id + ", \"" + item.orderNumber + "\", " + item.balance + ")'>Pay</button>"
+                            "</div>" +
+                        "</td>" +
+                    "</tr>";
+                });
+            }
+
+            $("#tblData").html(html);
+        },
+
+        error: function () {
+            alert("Server Error");
+        }
+    });
+}
+
+//  Reset
+function resetFilters() {
+    $("#CustomerName, #MobileNumber, #BillNumber, #FromDate, #ToDate").val("");
+    searchStock();
+}
+
+//  Date change pe hi search ho
+$("#FromDate, #ToDate").change(function () {
+    searchStock();
+});
+</script>
+
+@*Paymetn moder *@
+<script>
+
+function savePayment() {
+
+    let upi  = +$("#upi").val() || 0;
+    let card = +$("#card").val() || 0;
+    let neft = +$("#neft").val() || 0;
+    let cash = +$("#cash").val() || 0;
+
+    let paid = upi + card + neft + cash;
+
+    let dueAmount = +$("#dueAmount").val() || 0;
+
+    let billId = $("#custId").val();
+
+    if (paid <= 0) {
+        alert("Enter payment amount");
+        return;
+    }
+
+    // Due amount se jyada payment na ho
+    if (paid > dueAmount) {
+        alert("Payment due amount Enter");
+        return;
+    }
+
+    $.ajax({
+        url: '/Stock_Mag/SavePayment',
+        type: 'POST',
+
+        data: {
+            BillId: billId,
+            PaidAmount: paid,
+            orderNo: $("#orderNo").val(),
+
+            upi: upi,
+            card: card,
+            neft: neft,
+            cash: cash
+        },
+
+        success: function (res) {
+
+            if (res.success) {
+
+                alert("Payment Saved Successfully");
+
+                $("#paymentModal").modal('hide');
+
+                searchStock();
+
+            } else {
+
+                alert(res.message);
+            }
+        },
+
+        error: function (xhr) {
+
+            console.log(xhr.responseText);
+
+            alert("Server Error");
+        }
+    });
+}
+
+</script>
+
+
+
+<script>
+
+let totalBalance = 0;
+
+function showPayment(id, orderNo, balance){
+
+    document.getElementById("custId").value = id;
+    document.getElementById("orderNo").value = orderNo;
+
+    totalBalance = Number(balance) || 0;
+
+    document.getElementById("dueBalText").innerText = totalBalance;
+    document.getElementById("remain").innerText = totalBalance;
+
+    // reset inputs
+    $("#upi,#card,#neft,#cash").val("");
+
+    let modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+    modal.show();
+}
+
+
+
+// let totalBalance = 0;
+
+// OPEN MODAL FUNCTION
+// function showPayment(id, orderNo, balance){
+
+//     document.getElementById("custId").value = id;
+//     document.getElementById("orderNo").value = orderNo;
+
+//     totalBalance = balance;
+
+//     document.getElementById("dueBalText").innerText = balance;
+//     document.getElementById("remain").innerText = balance;
+
+//     clear inputs
+//     document.getElementById("upi").value = "";
+//     document.getElementById("card").value = "";
+//     document.getElementById("neft").value = "";
+//     document.getElementById("cash").value = "";
+
+//     let modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+//     modal.show();
+// }
+
+// CALCULATION
+function calc(){
+
+    let upi = +document.getElementById("upi").value || 0;
+    let card = +document.getElementById("card").value || 0;
+    let neft = +document.getElementById("neft").value || 0;
+    let cash = +document.getElementById("cash").value || 0;
+
+    let paid = upi + card + neft + cash;
+
+    let remain = totalBalance - paid;
+
+    document.getElementById("remain").innerText = remain;
+
+    // ✅ NEW: Add Price show
+    document.getElementById("addPrice").innerText = paid;
+}
+
+</script>
+
+@* Payment list show  *@
+<script>
+    function showPaymentHistory(billId, orderNo) {
+
+    $.ajax({
+        url: '/Stock_Mag/GetPaymentHistory',
+        type: 'GET',
+        data: { billId: billId },
+
+        success: function (res) {
+
+            let html = "";
+
+            if (!res || res.length === 0) {
+                html = "<tr><td colspan='4'>No Payment Found</td></tr>";
+            } else {
+
+                $.each(res, function (i, item) {
+
+                    let date = item.created_On
+                        ? new Date(item.created_On).toLocaleDateString('en-IN')
+                        : "";
+
+                    html += "<tr>" +
+                        "<td>" + (i + 1) + "</td>" +
+                        "<td>" + item.payMode + "</td>" +
+                        "<td>" + item.amount + "</td>" +
+                        "<td>" + date + "</td>" +
+                    "</tr>";
+                });
+            }
+
+            $("#paymentTable").html(html);
+
+            let modal = new bootstrap.Modal(document.getElementById('paymentHistoryModal'));
+            modal.show();
+        }
+    });
+}
+</script>
+
+
+
+
+

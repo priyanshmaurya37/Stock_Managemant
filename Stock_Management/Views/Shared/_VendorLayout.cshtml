@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Stock_Management.styles.css" asp-append-version="true" />
+    <style>
+            .navbar {
+                background: linear-gradient(90deg, #0d6efd, #0a58ca);
+            }
+
+            .navbar-brand {
+                font-weight: bold;
+                color: #fff !important;
+                font-size: 20px;
+            }
+
+            .nav-link {
+                color: #fff !important;
+                margin-right: 10px;
+            }
+
+                .nav-link:hover {
+                    color: #dbe9ff !important;
+                }
+
+            .btn-login {
+                background: #fff;
+                color: #0d6efd;
+                border-radius: 20px;
+                padding: 5px 15px;
+                font-weight: 500;
+            }
+
+                .btn-login:hover {
+                    background: #e9f2ff;
+                }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <!-- Brand -->
+            <a class="navbar-brand" href="#">Stock</a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+               
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Index">Vendors</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Stock_Listing">Vendor List</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Stock_in">Stock In</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Master_Show">Stock List</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Cus_Details" asp-controller="Stock_Mag">Customer Master</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="show_Custmar" asp-controller="Stock_Mag">Customer List</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Sala_Billing" asp-controller="Stock_Mag">Sell Billing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Daily_Report" asp-controller="Stock_Mag">Daily Report</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="User_Show" asp-controller="Stock_Mag">User List</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="Stock_Show" asp-controller="Stock_Mag">Stock Update</a>
+                    </li>
+                    <li>
+                        <form asp-action="Logout" method="post">
+                            <button type="submit" class="btn btn-secondary">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+
+                <!-- Button -->
+                
+                @* <a asp-action="Logout" class="btn btn-login ms-lg-3">Logout</a> *@
+
+            </div>
+        </div>
+    </nav>
+    <div>
+        @RenderBody()
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

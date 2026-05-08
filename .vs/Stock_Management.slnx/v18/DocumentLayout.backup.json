@@ -1,0 +1,126 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Digi Coders\\API Data\\Stock_Management\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|d:\\digi coders\\api data\\stock_management\\stock_management\\views\\stock_mag\\daily_report.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|solutionrelative:stock_management\\views\\stock_mag\\daily_report.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|d:\\digi coders\\api data\\stock_management\\stock_management\\controllers\\stock_magcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|solutionrelative:stock_management\\controllers\\stock_magcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|d:\\digi coders\\api data\\stock_management\\stock_management\\models\\bill_payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|solutionrelative:stock_management\\models\\bill_payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|d:\\digi coders\\api data\\stock_management\\stock_management\\views\\stock_mag\\sala_billing.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|solutionrelative:stock_management\\views\\stock_mag\\sala_billing.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|d:\\digi coders\\api data\\stock_management\\stock_management\\models\\bill_master.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|solutionrelative:stock_management\\models\\bill_master.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|d:\\digi coders\\api data\\stock_management\\stock_management\\models\\group_sale_billing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7CA2D36D-A272-5A3E-61FC-0EEDBCD7E9D7}|Stock_Management\\Stock_Management.csproj|solutionrelative:stock_management\\models\\group_sale_billing.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Bill_Payment.cs",
+              "DocumentMoniker": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Models\\Bill_Payment.cs",
+              "RelativeDocumentMoniker": "Stock_Management\\Models\\Bill_Payment.cs",
+              "ToolTip": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Models\\Bill_Payment.cs",
+              "RelativeToolTip": "Stock_Management\\Models\\Bill_Payment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-08T06:43:20.914Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Bill_Master.cs",
+              "DocumentMoniker": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Models\\Bill_Master.cs",
+              "RelativeDocumentMoniker": "Stock_Management\\Models\\Bill_Master.cs",
+              "ToolTip": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Models\\Bill_Master.cs",
+              "RelativeToolTip": "Stock_Management\\Models\\Bill_Master.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-08T06:43:01.938Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Group_Sale_Billing.cs",
+              "DocumentMoniker": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Models\\Group_Sale_Billing.cs",
+              "RelativeDocumentMoniker": "Stock_Management\\Models\\Group_Sale_Billing.cs",
+              "ToolTip": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Models\\Group_Sale_Billing.cs",
+              "RelativeToolTip": "Stock_Management\\Models\\Group_Sale_Billing.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-08T06:08:30.785Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Sala_Billing.cshtml",
+              "DocumentMoniker": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Views\\Stock_Mag\\Sala_Billing.cshtml",
+              "RelativeDocumentMoniker": "Stock_Management\\Views\\Stock_Mag\\Sala_Billing.cshtml",
+              "ToolTip": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Views\\Stock_Mag\\Sala_Billing.cshtml",
+              "RelativeToolTip": "Stock_Management\\Views\\Stock_Mag\\Sala_Billing.cshtml",
+              "ViewState": "AgIAAGwBAAAAAAAAAAAAAF4BAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-08T05:33:45.472Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Daily_Report.cshtml",
+              "DocumentMoniker": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Views\\Stock_Mag\\Daily_Report.cshtml",
+              "RelativeDocumentMoniker": "Stock_Management\\Views\\Stock_Mag\\Daily_Report.cshtml",
+              "ToolTip": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Views\\Stock_Mag\\Daily_Report.cshtml",
+              "RelativeToolTip": "Stock_Management\\Views\\Stock_Mag\\Daily_Report.cshtml",
+              "ViewState": "AgIAAGACAAAAAAAAAAAAAGwCAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-08T05:23:14.822Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Stock_MagController.cs",
+              "DocumentMoniker": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Controllers\\Stock_MagController.cs",
+              "RelativeDocumentMoniker": "Stock_Management\\Controllers\\Stock_MagController.cs",
+              "ToolTip": "D:\\Digi Coders\\API Data\\Stock_Management\\Stock_Management\\Controllers\\Stock_MagController.cs",
+              "RelativeToolTip": "Stock_Management\\Controllers\\Stock_MagController.cs",
+              "ViewState": "AgIAAGQCAAAAAAAAAAAwwH0CAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-08T05:21:44.965Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
